@@ -1,0 +1,35 @@
+<nz-table
+  #productsTable
+  nzShowPagination
+  nzShowSizeChanger
+  [nzData]="products"
+  [nzFrontPagination]="false"
+  [nzLoading]="loading"
+  [nzPageIndex]="pageIndex"
+  [nzPageSize]="pageSize"
+  [nzTotal]="total"
+  (nzQueryParams)="onQueryParamsChange($event)"
+  nzTableLayout="fixed">
+  <thead>
+    <tr>
+      <th nzColumnKey="id">Id</th>
+      <th nzColumnKey="name">Name</th>
+      <th nzColumnKey="external_code">External code</th>
+      <th nzColumnKey="description">Description</th>
+      <th nzColumnKey="price">Price</th>
+      <th nzColumnKey="discount">Discount</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (product of productsTable.data; track product.id) {
+      <tr>
+        <td>{{ product.id }}</td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.external_code }}</td>
+        <td>{{ product.description }}</td>
+        <td>{{ product.price }}</td>
+        <td>{{ product.discount }}</td>
+      </tr>
+    }
+  </tbody>
+</nz-table>
